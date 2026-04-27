@@ -12,6 +12,16 @@ DB_PORT=3306
 DB_NAME=usersdb
 DB_USER=appuser
 DB_PASSWORD=apppassword
+MARIADB_ROOT_PASSWORD=rootpass
+```
+### Сборка
+```bash
+docker build -t user_app:1 .
+```
+
+### Запуск
+```bash
+docker-compose up -d 
 ```
 
 ### Проверки

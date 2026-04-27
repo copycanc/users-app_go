@@ -4,31 +4,39 @@ API реализует маршруты `POST`, `GET`, `PUT`, `DELETE` по `/ap
 
 Приложение написано на Go с `gorilla/mux`, а подключение к MariaDB сделано через `go-sql-driver/mysql`
 
-Пример файла `.env`
+###   Значения в secrets 
 ```ini
-APP_PORT=8080
-DB_HOST=mariadb
-DB_PORT=3306
-DB_NAME=usersdb
-DB_USER=appuser
-DB_PASSWORD=apppassword
+  APP_PORT: "8080"
+  DB_HOST: "mariadb"
+  DB_PORT: "3306"
+  DB_NAME: "usersdb"
+  DB_USER: "appuser"
+  DB_PASSWORD: "apppassword"
+  MARIADB_ROOT_PASSWORD: "rootpass"
 ```
+### Запуск в minikube
+```bash
+minikube ip
+<ip-addres>
 
+echo "ip-addres myapp.local" | sudo tee -a /etc/hosts
+kubectl apply -f K8S/k8s-app.yaml 
+```
 ### Проверки
 ```bash
-curl http://localhost:8080/health
+curl http://myapp.local/health
 
-curl -X POST http://localhost:8080/api/v1/users \
+curl -X POST http://myapp.local/api/v1/users \
   -H "Content-Type: application/json" \
   -d '{"name":"Alice Johnson","email":"alice@example.com","age":29}'
 
-curl http://localhost:8080/api/v1/users
+curl http://myapp.local/api/v1/users
 
-curl http://localhost:8080/api/v1/users/1
+curl http://myapp.local/api/v1/users/1
 
-curl -X PUT http://localhost:8080/api/v1/users/1 \
+curl -X PUT http://myapp.local/api/v1/users/1 \
   -H "Content-Type: application/json" \
   -d '{"name":"Alice Cooper","email":"alice.cooper@example.com","age":30}'
 
-curl -X DELETE http://localhost:8080/api/v1/users/1
+curl -X DELETE http://myapp.local/api/v1/users/1
 ```
